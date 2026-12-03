@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odoo_supervision.GrafanaDashboard">
+        <div class="o_action_manager h-100 w-100" style="overflow: hidden;">
+            <iframe t-att-src="grafanaUrl"
+                    style="width: 100%; height: calc(100vh - 46px); border: none;"
+                    title="Supervision Grafana Odoo"/>
+        </div>
+    </t>
+</templates>
