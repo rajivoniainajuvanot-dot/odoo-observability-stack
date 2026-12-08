@@ -20,7 +20,7 @@ scrape_configs:
       module: [http_2xx]
     static_configs:
       - targets:
-        - http://odoo:8069/web/database/selector
+          - http://odoo:8069/web/database/selector
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
@@ -28,3 +28,9 @@ scrape_configs:
         target_label: instance
       - target_label: __address__
         replacement: blackbox-exporter:9115
+
+  - job_name: 'odoo_app'
+    metrics_path: '/supervision/metrics'
+    scrape_interval: 15s
+    static_configs:
+      - targets: ['odoo:8069']

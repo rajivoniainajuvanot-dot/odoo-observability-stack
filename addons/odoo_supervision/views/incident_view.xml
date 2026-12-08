@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_supervision_incident_list" model="ir.ui.view">
+        <field name="name">supervision.incident.list</field>
+        <field name="model">supervision.incident</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="severity == 'critical' and state != 'resolved'"
+                  decoration-warning="severity == 'warning' and state != 'resolved'"
+                  decoration-muted="state == 'resolved'">
+                <field name="create_date" string="Détecté le"/>
+                <field name="name"/>
+                <field name="source"/>
+                <field name="severity" widget="badge"
+                       decoration-danger="severity == 'critical'"
+                       decoration-warning="severity == 'warning'"
+                       decoration-info="severity == 'info'"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'resolved'"
+                       decoration-warning="state == 'in_progress'"
+                       decoration-danger="state == 'open'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_supervision_incident_form" model="ir.ui.view">
+        <field name="name">supervision.incident.form</field>
+        <field name="model">supervision.incident</field>
+        <field name="arch" type="xml">
+            <form string="Incident de Supervision">
+                <header>
+                    <button name="action_set_in_progress" string="Prendre en charge"
+                            type="button" class="btn-primary"
+                            invisible="state != 'open'"/>
+                    <button name="action_resolve" string="Marquer comme résolu"
+                            type="button" class="btn-success"
+                            invisible="state == 'resolved'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,in_progress,resolved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Ex: Pic CPU > 90% sur le serveur"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="source"/>
+                            <field name="severity"/>
+                        </group>
+                        <group>
+                            <field name="create_date" readonly="1"/>
+                            <field name="resolved_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Détails techniques &amp; Logs">
+                            <field name="description" placeholder="Détails de l'alerte ou extrait de log..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_supervision_incident" model="ir.actions.act_window">
+        <field name="name">Incidents &amp; Alertes</field>
+        <field name="res_model">supervision.incident</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

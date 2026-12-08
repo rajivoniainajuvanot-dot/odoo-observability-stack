@@ -1,6 +1,6 @@
 {
     'name': 'Supervision Grafana Odoo',
-    'version': '18.0.2.0.0',
+    'version': '18.0.3.0.0',
     'category': 'Tools',
     'summary': 'Encapsulation native des tableaux de bord Grafana dans Odoo',
     'description': """
@@ -10,6 +10,8 @@
     'author': 'Rajiv',
     'depends': ['base', 'web'],
     'data': [
+        'security/ir.model.access.csv',
+        'views/incident_view.xml',
         'views/supervision_view.xml',
     ],
     'assets': {

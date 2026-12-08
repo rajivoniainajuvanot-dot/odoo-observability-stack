@@ -25,4 +25,9 @@
               parent="menu_supervision_root"
               action="action_grafana_node_exporter_iframe"
               sequence="20"/>
+    <menuitem id="menu_supervision_incidents"
+              name="Incidents &amp; Alertes"
+              parent="menu_supervision_root"
+              action="action_supervision_incident"
+              sequence="30"/>          
 </odoo>
