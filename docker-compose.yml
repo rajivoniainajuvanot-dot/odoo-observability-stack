@@ -1,4 +1,4 @@
-version: '3.8'
+﻿version: '3.8'
 
 networks:
   monitoring-net:
@@ -54,7 +54,7 @@ services:
     networks:
       - monitoring-net
 
-  # 3. Node Exporter (Système)
+  # 3. Node Exporter (SystÃ¨me)f
   node-exporter:
     image: prom/node-exporter:latest
     container_name: node-exporter
@@ -64,7 +64,7 @@ services:
     networks:
       - monitoring-net
 
-  # 4. Base de données PostgreSQL pour Odoo
+  # 4. Base de donnÃ©es PostgreSQL pour Odoo
   db:
     image: postgres:15
     container_name: odoo-postgres
@@ -88,9 +88,19 @@ services:
     ports:
       - "8069:8069"
     environment:
-      - HOST=db
+      - HOST=odoo-postgres
       - USER=odoo
       - PASSWORD=odoo
+    command:
+      - odoo
+      - --db_host=odoo-postgres
+      - --db_port=5432
+      - --db_user=odoo
+      - --db_password=odoo
+      - -d
+      - supervision-Odoo
+      - --db-filter=^supervision-Odoo$
+      - --no-database-list
     volumes:
       - odoo-web-data:/var/lib/odoo
       - ./addons:/mnt/extra-addons
@@ -108,7 +118,7 @@ services:
       - "9187:9187"
     networks:
       - monitoring-net
-  # 7. Blackbox Exporter (Disponibilité HTTP & latence Odoo)
+  # 7. Blackbox Exporter (DisponibilitÃ© HTTP & latence Odoo)
   blackbox-exporter:
     image: prom/blackbox-exporter:latest
     container_name: blackbox-exporter
