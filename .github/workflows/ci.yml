@@ -1,0 +1,48 @@
+﻿name: CI - Validation Stack & Module Odoo
+
+on:
+  push:
+    branches: [ main, "feat/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-docker-compose:
+    name: Validation Docker Compose
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Vérifier la syntaxe docker-compose.yml
+        run: docker compose config --quiet
+
+  lint-odoo-module:
+    name: Linting Python & XML (odoo_supervision)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer flake8
+        run: pip install flake8
+
+      - name: Linting Python (erreurs critiques et style de base)
+        run: |
+          flake8 addons/odoo_supervision --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 addons/odoo_supervision --count --max-complexity=10 --max-line-length=120 --statistics --exit-zero
+
+      - name: Validation syntaxique des fichiers XML Odoo
+        run: |
+          python -c "
+          import glob, xml.etree.ElementTree as ET
+          files = glob.glob('addons/odoo_supervision/**/*.xml', recursive=True)
+          for f in files:
+              ET.parse(f)
+          print(f'{len(files)} fichiers XML valides.')
+          "
