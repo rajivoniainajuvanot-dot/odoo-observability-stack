@@ -1,6 +1,6 @@
 # Odoo Observability Stack (`odoo_supervision`)
 
-Stack complète d'observabilité, de supervision et d'alerting pour **Odoo 18.0** déployée via Docker Compose, réalisée dans le cadre d'un projet M2.
+Stack complète d'observabilité, de supervision et d'alerting pour **Odoo 18.0** déployée via Docker Compose, réalisée dans le cadre d'un projet stage.
 
 Ce dépôt inclut le module personnalisé `odoo_supervision` permettant d'intégrer directement les tableaux de bord **Grafana** dans Odoo, d'exposer des métriques applicatives à **Prometheus** et de centraliser les incidents via un webhook dédié (`supervision.incident`).
 
