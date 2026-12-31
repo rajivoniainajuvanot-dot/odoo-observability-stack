@@ -106,7 +106,25 @@ services:
       - ./addons:/mnt/extra-addons
     networks:
       - monitoring-net
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:8069/web/health', timeout=5)\" || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
 
+  # Auto-remediation (auto-guerison)
+  autoheal:
+    image: willfarrell/autoheal:latest
+    container_name: autoheal
+    restart: always
+    environment:
+      AUTOHEAL_CONTAINER_LABEL: all
+      AUTOHEAL_INTERVAL: 10
+      AUTOHEAL_START_PERIOD: 60
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      
   # 6. Exporter pour PostgreSQL
   postgres-exporter:
     image: prometheuscommunity/postgres-exporter:latest
